@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stemmekampen</title>
+<meta name="description" content="Julespill for hele familien. Bli med fra din egen mobil!">
+<meta property="og:title" content="Stemmekampen">
+<meta property="og:description" content="Bli med på julespillet fra din egen mobil!">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#1f5673;--ink:#1b2c38;--snow:#fbf8f2;--shade:#dbe6ec;--red:#c9202f;--redd:#8f1420}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:600 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;touch-action:manipulation}
+h1,h2,h3,.big{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,6vw,46px)}p{margin:0;max-width:60ch}
+button{font:800 17px/1.2 Nunito,system-ui,sans-serif;min-height:48px;padding:10px 18px;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 4px 0 #b9cad4;cursor:pointer;user-select:none;-webkit-user-select:none}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #b9cad4}
+button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--redd);font:400 24px/1.1 "Lilita One",Nunito,sans-serif;padding:14px 30px}
+button:focus-visible,input:focus-visible{outline:4px solid #ffb35c;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+header{display:flex;gap:10px;align-items:center;padding:12px 16px;color:#fff}header h1{font-size:25px;flex:1}
+header button{min-height:44px;padding:8px 14px;font-size:15px}
+#net{background:#ffd98a;padding:8px 16px;text-align:center}
+main{max-width:640px;margin:0 auto;padding:6px 16px 40px}
+.panel{background:var(--snow);border-radius:26px;padding:clamp(18px,4vw,32px);box-shadow:0 8px 0 var(--shade);display:grid;gap:16px;justify-items:center;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;width:100%}
+.hero{display:flex;justify-content:center;align-items:end;gap:4px;margin-bottom:-26px;height:clamp(100px,26vw,150px)}.hero svg{height:100%;width:auto;flex:0 1 auto}.hero svg:nth-child(even){height:82%}
+input{font:800 18px Nunito,sans-serif;width:100%;height:52px;border:2px solid #b9cad4;border-radius:12px;padding:0 14px;background:#fff;color:var(--ink)}
+label{width:100%;text-align:left;font-weight:800;display:grid;gap:5px}
+form{display:grid;gap:14px;width:100%;justify-items:center}
+.code{font:400 44px "Lilita One",sans-serif;letter-spacing:.08em}
+.pls{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.pls li{background:#fff;border-radius:14px;padding:8px 4px;font-weight:800;font-size:15px;overflow-wrap:anywhere}.pls svg{height:52px;width:auto;display:block;margin:auto}.pls .off{opacity:.4}.pls small{display:block;font-size:13px;color:#1c7a4c}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.word{font:400 clamp(28px,8vw,44px)/1.1 "Lilita One",sans-serif;padding:20px 14px;border-radius:18px;background:var(--ink);color:#fff;width:100%;overflow-wrap:anywhere}
+.time{width:100%;height:12px;border-radius:9px;background:var(--shade);overflow:hidden}.time i{display:block;height:100%;background:var(--red);transform-origin:left}
+.rec{width:150px;height:150px;border-radius:50%!important;background:var(--red)!important;color:#fff!important;font:400 24px/1.1 "Lilita One",sans-serif!important;box-shadow:0 8px 0 var(--redd)!important}
+.rec.on{animation:pu .7s ease-in-out infinite alternate;border-radius:36px!important}@keyframes pu{to{transform:scale(1.08)}}
+.opts{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.opts button{min-height:58px;font-size:18px}
+.opts .mine{background:var(--ink);color:#fff}.opts .ok{background:#1c7a4c;color:#fff;opacity:1}
+.eq{display:flex;gap:7px;height:56px;align-items:center}.eq i{width:12px;height:100%;border-radius:6px;background:var(--red);transform:scaleY(.15)}.eq.on i{animation:eq .5s ease-in-out infinite alternate}.eq i:nth-child(even){animation-delay:-.3s}.eq i:nth-child(3n){animation-delay:-.45s}@keyframes eq{from{transform:scaleY(.2)}to{transform:none}}
+.list{width:100%;margin:0;padding:0;list-style:none;display:grid;gap:6px}.list li{display:grid;grid-template-columns:32px 1fr auto auto;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:6px 12px;text-align:left}.list svg{width:30px;height:36px}.list b{font:400 22px "Lilita One",sans-serif}.list em{font-style:normal;color:#1c7a4c}
+.who{height:110px}.who svg{height:110px;width:auto}
+ol.r{margin:0;padding-left:1.4em;text-align:left;display:grid;gap:6px}
+#conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}#conf i{position:absolute;top:-20px;width:11px;height:16px;animation:fall 4s linear infinite}@keyframes fall{to{transform:translateY(110vh) rotate(700deg)}}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="0 0 800 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17435e"/><stop offset=".55" stop-color="#5b87a0"/><stop offset=".8" stop-color="#f0a899"/></linearGradient><linearGradient id="sn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c5d9e4"/></linearGradient></defs>
+<rect width="800" height="800" fill="url(#sk)"/><g id="stars" fill="#fff"></g>
+<path d="M0 620Q90 470 190 540T400 470T610 540T800 450V800H0Z" fill="#86a9bb"/>
+<path d="M0 670Q180 570 390 650T800 590V800H0Z" fill="#b4ccd8"/><g id="trees"></g>
+<g><path d="M560 640h120v75H560Z" fill="#a82a2c"/><path d="M640 640h40v75h-40Z" fill="#7d1d22"/><path d="M545 645l73-58 77 58Z" fill="#fff"/><path d="M618 587l77 58h-22Z" fill="#cfdfe8"/><rect x="580" y="660" width="26" height="26" fill="#ffd98a"/><rect x="630" y="660" width="26" height="26" fill="#ffd98a"/><path d="M593 660v26M580 673h26M643 660v26M630 673h26" stroke="#fff" stroke-width="3"/></g>
+<path d="M0 730Q220 660 430 715T800 690V800H0Z" fill="url(#sn)"/></svg>
+<header><h1>Stemmekampen</h1><button id="mute">Lyd på</button></header>
+<div id="net" role="status" hidden></div>
+<main id="m"></main>
+<script>
+{
+/* Oppkobling: adresse og offentlig nøkkel til sanntidstjenesten */
+const NET=window.NET||{url:'https://qhidmvfacpdlwmgttobq.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFoaWRtdmZhY3BkbHdtZ3R0b2JxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwNDQ1NTQsImV4cCI6MjExMzYyMDU1NH0.qWY8R6k5hPodvrcxMJNJJNuN3j0Lm9Vd4iGZ_KbpTfo'};
+
+/* Ord. Legg gjerne til flere her, eller skriv dem inn i spillet. */
+const ORD=['Pinnekjøtt','Lutefisk','Juletrefot','Marsipangris','Akevitt','Riskrem','Kålrabistappe','Adventsstake','Krumkake','Julebukk','Nisselue','Pepperkakehus','Julebord','Romjul','Julestrømpe','Mandelgave','Grevinnen og hovmesteren','Julegrøt','Spiralen','Ypsilon','Bragernes torg','Aass bryggeri','Drammensbadet','Drammenselva','Strømsø','Konnerud','Åssiden','Drammens teater','Mjøndalen','Elvepromenaden','Svelvik','Thygebakken'];
+const LYD=['Ribba som freser i ovnen','Nissen som sitter fast i pipa','En som sovner etter middagen','Reinsdyr som lander på taket','Juletreet som velter','Akevitt som helles i glass','En som biter i mandelen','Julegaver som rives opp','En som sklir på glattisen','Korsang i kirken','En ølflaske fra Aass som åpnes','En bil på vei opp Spiralen','Toget inn på Drammen stasjon','Sklia på Drammensbadet','Måkene på Bragernes torg','Skisprint i Drammen sentrum','Sykkel over Ypsilon','Drammenselva i flom','Klokkene i Bragernes kirke','Fulle folk på julebord','Aketur ned Thygebakken','Julekvelden i Thygebakken'];
+const FRASE=['God jul fra Thygebakken!','Hvem har spist opp marsipangrisen?','Er det mer ribbe igjen?','Vi tar Spiralen én gang til!','Tusen takk, akkurat det jeg ønsket meg','Nå må dere komme til bords!','Jeg har ikke fått mandelen, nei'];
+const MODE={
+ forklar:{n:'Forklar ordet',s:9,rec:'Forklar dette uten å si noe av ordet:',q:'Hvilket ord blir forklart?',how:'Du får et hemmelig ord. Forklar det på 9 sekunder uten å si noen del av det.'},
+ lyd:{n:'Lag lyden',s:6,rec:'Lag denne lyden med stemmen, uten ord:',q:'Hva skal dette forestille?',how:'Du får en hemmelig ting å høres ut som. Ingen ord er lov, bare lyder.'},
+ hvem:{n:'Hvem er det?',s:6,rec:'Si dette med forstilt stemme:',q:'Hvem er det som snakker?',how:'Alle sier det samme, og stemmen blir forvrengt. Lur de andre!'},
+ bak:{n:'Baklengs',s:4,rec:'Si dette høyt og tydelig:',q:'Hvilket ord er dette baklengs?',how:'Du sier et ord. De andre får høre det baklengs.'}};
+const PLAN={2:['forklar','hvem'],4:['forklar','lyd','hvem','bak'],6:['forklar','lyd','hvem','bak','lyd','forklar']};
+const RECT=80,VOTET=40,REVT=12;
+
+const $=s=>document.querySelector(s),M=$('#m'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COL=['#c9202f','#1c7a4c','#2457a6','#a14b00','#7a3a9a','#00707a','#b02a6e','#4d5560','#7a6a00','#2b2b6b'];
+const rnd=n=>Math.floor(Math.random()*n),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const ls={g(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const svg=b=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" width="100" height="120" aria-hidden="true">${b}</svg>`;
+const nisse=c=>svg(`<ellipse cx="50" cy="114" rx="32" ry="5" fill="#0002"/><rect x="33" y="98" width="14" height="15" rx="5" fill="#2b2320"/><rect x="53" y="98" width="14" height="15" rx="5" fill="#2b2320"/><path d="M24 104Q24 62 50 62T76 104Z" fill="${c}"/><path d="M56 62Q76 66 76 104H60Z" fill="#0003"/><rect x="24" y="88" width="52" height="7" fill="#2b2320"/><rect x="45" y="86" width="11" height="11" rx="2" fill="#ffc34d"/><circle cx="22" cy="84" r="7" fill="#fff"/><circle cx="78" cy="84" r="7" fill="#fff"/><circle cx="50" cy="52" r="19" fill="#f6c6a4"/><path d="M30 54Q34 88 50 90Q66 88 70 54Q60 64 50 60Q40 64 30 54Z" fill="#fff"/><circle cx="43" cy="50" r="2.6" fill="#222"/><circle cx="57" cy="50" r="2.6" fill="#222"/><circle cx="50" cy="56" r="4.5" fill="#e88470"/><path d="M29 43Q34 12 66 7Q82 12 80 30Q70 20 66 26Q71 34 71 43Z" fill="${c}"/><path d="M66 7Q82 12 80 30Q70 20 62 24Z" fill="#0003"/><circle cx="80" cy="32" r="7" fill="#fff"/><rect x="26" y="38" width="48" height="10" rx="5" fill="#fff"/>`);
+$('#stars').innerHTML=Array.from({length:60},(_,i)=>`<circle cx="${(i*137)%800}" cy="${(i*71)%360}" r="${1+i%3*.6}" opacity="${.4+i%4*.15}"/>`).join('');
+$('#trees').innerHTML=[[60,640,1.3],[130,655,.9],[210,640,1.1],[330,665,.8],[480,660,.9],[740,630,1.4]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-60L18-28H11L26 2H15L32 32H-32L-15 2H-26L-11-28H-18Z" fill="#1d5a52"/><path d="M0-60L18-28Q4-36-18-28ZM11-28L26 2Q4-6-26 2L-22-6Q0-14 15-20Z" fill="#fff" opacity=".85"/></g>`).join('');
+
+let me=ls.g('sk-id');if(!me){me=Math.random().toString(36).slice(2,10);ls.s('sk-id',me)}
+let name=ls.g('sk-navn')||'',room='',S=null,clips={},lastHost=0,muted=false;
+const meP=()=>S?.players.find(p=>p.id===me),isHost=()=>S?.host===me,pl=id=>S.players.find(p=>p.id===id);
+const col=id=>COL[Math.max(0,S.players.findIndex(p=>p.id===id))%COL.length];
+
+/* Lyd */
+let ac,master,src;
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.connect(ac.destination);sess('playback')}if(ac.state!=='running')ac.resume().catch(()=>{});return ac}
+const sess=t=>{try{navigator.audioSession.type=t}catch{}};
+addEventListener('pointerdown',()=>{if(ac)audio()},true);
+const tone=(f,t,d,g=.12,type='triangle')=>{const o=ac.createOscillator(),a=ac.createGain();o.type=type;o.frequency.value=f;t+=ac.currentTime;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.01);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a).connect(master);o.start(t);o.stop(t+d+.05)};
+const FX={ok:[[523,0,.4],[659,.09,.4],[784,.18,.4],[1047,.27,.7]],no:[[220,0,.3],[165,.2,.6]],ny:[[784,0,.3],[1047,.12,.3],[1319,.24,.6]],inn:[[660,0,.2],[990,.1,.35]],win:[[523,0,.25],[523,.18,.25],[523,.36,.25],[698,.54,.4],[880,.9,.4],[784,1.26,.3],[880,1.5,.3],[1047,1.75,1.6]]};
+const fx=n=>{if(ac&&!muted)FX[n].forEach(([f,t,d])=>{tone(f,t,d);tone(f*2,t,d*.6,.04,'sine')})};
+/* Opptak sendes som 12 kHz mu-law, så alle mobiler kan spille dem av */
+const R=12000;
+const enc=x=>{const s=x<0?128:0;x=Math.min(1,Math.abs(x));return s|Math.round(Math.log(1+255*x)/Math.log(256)*127)},dec=b=>{const v=(Math.pow(256,(b&127)/127)-1)/255;return b&128?-v:v};
+function pack(buf,max){const d=buf.getChannelData(0),k=buf.sampleRate/R,n=Math.floor(Math.min(d.length/k,max*R)),f=new Float32Array(n);let pk=.01;for(let i=0;i<n;i++){let s=0,c=0;for(let j=Math.floor(i*k);j<(i+1)*k&&j<d.length;j++){s+=d[j];c++}f[i]=s/(c||1);pk=Math.max(pk,Math.abs(f[i]))}const g=Math.min(12,.9/pk);let out='';for(let i=0;i<n;i++)out+=String.fromCharCode(enc(f[i]*g));return btoa(out)}
+function unpack(b,rev){const s=atob(b),n=s.length,buf=ac.createBuffer(1,Math.max(2,n*2),R*2),d=buf.getChannelData(0);for(let i=0;i<n;i++){const j=rev?n-1-i:i,a=dec(s.charCodeAt(j)),nx=rev?j-1:j+1,c=nx>=0&&nx<n?dec(s.charCodeAt(nx)):a;d[2*i]=a;d[2*i+1]=(a+c)/2}return buf}
+function stop(){try{src?.stop()}catch{}src=null}
+function play(b,{rev,rate=1}={},done=()=>{}){if(!ac||muted||!b)return done();stop();sess('playback');audio();const s=src=ac.createBufferSource();s.buffer=unpack(b,rev);s.playbackRate.value=rate;s.connect(master);s.onended=()=>{if(src===s)src=null;done()};s.start(ac.currentTime+.05)}
+
+/* Nettverk: Supabase Realtime over WebSocket. Ingenting lagres. */
+let ws,ref=0,joined=false,retry=0,queue=[];
+const raw=(topic,event,payload)=>ws?.readyState===1&&ws.send(JSON.stringify({topic,event,payload,ref:String(++ref)}));
+const topic=()=>'realtime:stemmekampen-'+room;
+function net(t){$('#net').hidden=!t;$('#net').textContent=t||''}
+function connect(){clearTimeout(retry);if(!room)return;if(ws){ws.onclose=null;try{ws.close()}catch{}}joined=false;const w=ws=new WebSocket(NET.url.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(NET.key)+'&vsn=1.0.0');let beat;
+ w.onopen=()=>{raw(topic(),'phx_join',{config:{broadcast:{ack:false,self:false},presence:{key:''},postgres_changes:[],private:false}});beat=setInterval(()=>raw('phoenix','heartbeat',{}),20000)};
+ w.onmessage=e=>{let d;try{d=JSON.parse(e.data)}catch{return}if(d.topic!==topic())return;if(d.event==='phx_reply'&&!joined){if(d.payload?.status==='ok'){joined=true;net('');hello();queue.splice(0).forEach(send)}else net('Fikk ikke kontakt med spillet. Prøver igjen …')}else if(d.event==='broadcast'){try{hear(d.payload.payload)}catch(x){console.error(x)}}else if(d.event==='phx_error'||d.event==='phx_close')w.close()};
+ w.onclose=()=>{clearInterval(beat);if(ws!==w)return;joined=false;net('Mistet kontakten. Kobler til igjen …');retry=setTimeout(connect,1500)}}
+function send(m){m.from=me;if(joined)raw(topic(),'broadcast',{type:'broadcast',event:'m',payload:m});else if(m.t==='clip')queue.push(m)}
+const hello=()=>name&&act({t:'hei',name});
+/* act: handling som verten behandler, lokalt eller over nettet */
+const act=m=>{m.from=me;if(isHost())hostGets(m);else send(m)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(room&&(!ws||ws.readyState>1))connect();else hello();wake()}});
+let wl;const wake=async()=>{try{if(room)wl=await navigator.wakeLock.request('screen')}catch{}};
+
+function hear(m){if(!m||m.from===me)return;
+ if(m.t==='S'){const n=m.S;if(!n||!Array.isArray(n.players))return;
+  if(!S||n.ep>S.ep||(n.ep===S.ep&&n.host===S.host&&n.v>=S.v)||(n.ep===S.ep&&n.host<S.host)){S=n;lastHost=Date.now();ends=Date.now()+n.left*1000;draw()}else if(isHost())push();return}
+ if(m.t==='clip'&&typeof m.b==='string'&&m.b.length<260000){clips[m.r+m.from0]=m.b;if(isHost()&&m.from0===m.from)got(m.from,m.r);draw();return}
+ if(m.t==='trenger'){const b=clips[m.k];if(b&&(m.id===me||isHost()))send({t:'clip',r:m.r,from0:m.id,b});return}
+ if(isHost())hostGets(m)}
+
+/* Verten styrer spillet */
+let seen={},ends=0;
+const online=id=>id===me||Date.now()-(seen[id]||0)<16000;
+const act1=()=>S.players.filter(p=>online(p.id));
+function push(){S.v++;S.left=Math.max(0,(ends-Date.now())/1000);S.on=act1().map(p=>p.id);send({t:'S',S});ls.s('sk-rom',{room,S});draw()}
+function hostGets(m){const id=m.from;seen[id]=Date.now();
+ if(m.t==='hei'){const nm=String(m.name||'').trim().slice(0,14)||'Gjest',p=pl(id);if(p){if(p.name!==nm){p.name=nm}else if(S.on?.includes(id)){return}}else{if(S.players.length>9)return;S.players.push({id,name:nm,score:0});fx('inn')}push()}
+ else if(!pl(id))return;
+ else if(m.t==='ord'){const w=String(m.w||'').trim().slice(0,40);if(w&&S.words.length<30&&!S.words.includes(w)){S.words.push(w);push()}}
+ else if(m.t==='hopp'&&S.ph==='rec'&&m.r===S.r){S.done[id]??=2;push();check()}
+ else if(m.t==='stem'&&S.ph==='play'&&m.k===S.r+'-'+S.cur&&id!==S.order[S.cur]&&S.votes[id]==null){S.votes[id]=String(m.o);S.vo.push(id);push();check()}
+ else if(m.t==='juks'&&S.ph==='play'&&m.k===S.r+'-'+S.cur&&id!==S.order[S.cur]){S.juks[id]=1;push()}}
+function got(id,r){seen[id]=Date.now();if(S.ph==='rec'&&r===S.r&&pl(id)){S.done[id]=1;push();check()}}
+function check(){if(!isHost())return;
+ if(S.ph==='rec'){if(act1().every(p=>S.done[p.id])||Date.now()>ends)begin()}
+ else if(S.ph==='play'){const sp=S.order[S.cur];if(act1().every(p=>p.id===sp||S.votes[p.id]!=null)||Date.now()>ends)reveal()}
+ else if(S.ph==='rev'&&Date.now()>ends)nextClip()}
+function start(){S.players.forEach(p=>p.score=0);S.r=-1;S.used=[];clips={};round()}
+function round(){S.r++;const plan=PLAN[S.len];if(S.r>=plan.length){S.ph='end';return push()}
+ let md=plan[S.r];if(md==='hvem'&&S.players.length<3)md='bak';S.mode=md;S.tasks={};S.done={};S.before=S.players.map(p=>[p.id,p.score]);
+ const list=md==='lyd'?LYD:[...new Set([...S.words,...ORD])],phrase=FRASE[rnd(FRASE.length)];
+ let free=list.filter(w=>!S.used.includes(w));if(free.length<S.players.length)free=[...list];
+ const own=S.words.filter(w=>free.includes(w)),rest=shuf(free.filter(w=>!own.includes(w)));
+ if(md==='forklar'&&S.r===0&&rest.includes('Thygebakken')){rest.splice(rest.indexOf('Thygebakken'),1);rest.unshift('Thygebakken')}
+ const deck=md==='lyd'?rest:[...shuf(own),...rest].slice(0,S.players.length),pp=shuf(S.players);
+ pp.forEach((p,i)=>{if(md==='hvem')S.tasks[p.id]={w:phrase,rate:Math.random()<.5?.74:1.42};else{const w=deck[i%deck.length];S.used.push(w);S.tasks[p.id]={w,opts:shuf([w,...shuf(list.filter(x=>x!==w)).slice(0,3)])}}});
+ S.ph='rec';ends=Date.now()+RECT*1000;push()}
+function begin(){S.order=shuf(S.players.filter(p=>S.done[p.id]===1).map(p=>p.id));S.cur=-1;nextClip()}
+function nextClip(){S.cur++;if(S.cur>=S.order.length){S.ph='score';return push()}S.ph='play';S.votes={};S.vo=[];S.juks={};S.gain={};ends=Date.now()+VOTET*1000;push()}
+function reveal(){const sp=S.order[S.cur],t=S.tasks[sp],right=S.mode==='hvem'?sp:t.w,g={},others=S.vo.length;let first=true,hit=0;
+ S.vo.forEach(id=>{if(S.votes[id]===right){g[id]=first?3:2;first=false;hit++}});
+ S.cheated=Object.keys(S.juks).length>Math.max(1,(S.players.length-1)/2);
+ g[sp]=S.cheated?-2:S.mode==='hvem'?others-hit:hit;
+ for(const id in g){const p=pl(id);if(p)p.score=Math.max(0,p.score+g[id])}S.gain=g;S.right=right;S.ph='rev';ends=Date.now()+REVT*1000;push()}
+function takeover(){audio();S={...S,host:me,ep:S.ep+1,v:0};S.players.forEach(p=>seen[p.id]=Date.now());ends=Date.now()+Math.max(5,S.left)*1000;push()}
+
+setInterval(()=>{if(!room)return;if(isHost()){push();check()}else{hello();if(S&&S.ph==='rec'){const b=clips[S.r+me];if(b&&S.done[me]!==1)send({t:'clip',r:S.r,from0:me,b})}
+ if(S&&S.ph==='play'&&loc.vote!=null&&S.votes[me]==null)act({t:'stem',k:S.r+'-'+S.cur,o:loc.vote});
+ if(S&&S.ph==='play'){const id=S.order[S.cur];if(!clips[S.r+id])send({t:'trenger',k:S.r+id,r:S.r,id})}
+ const gone=S&&Date.now()-lastHost>14000;const b=$('#take');if(gone&&!b&&joined){const e=document.createElement('div');e.id='take';e.className='row';e.style.marginTop='16px';e.innerHTML='<button>Verten er borte. Ta over styringen</button>';e.firstChild.onclick=takeover;M.append(e)}else if(!gone&&b)b.remove()}},3000);
+setInterval(()=>{const t=$('.time i');if(t&&S){const tot={rec:RECT,play:VOTET,rev:REVT}[S.ph]||1;t.style.transform=`scaleX(${Math.min(1,Math.max(0,(ends-Date.now())/1000/tot))})`}if(isHost())check()},250);
+
+/* Skjermbilder */
+let key='',loc={};
+const link=()=>location.href.split('#')[0]+'#'+room;
+const plist=f=>S.players.map(p=>`<li class="${S.on&&!S.on.includes(p.id)?'off':''}">${nisse(col(p.id))}${esc(p.name)}${p.id===me?' (deg)':''}<small>${f?f(p):''}</small></li>`).join('');
+const ranks=()=>{const b=Object.fromEntries(S.before||[]);return`<ol class="list">${[...S.players].sort((a,c)=>c.score-a.score).map(p=>{const d=p.score-(b[p.id]??0);return`<li>${nisse(col(p.id))}<span>${esc(p.name)}</span><em>${S.ph==='score'&&d?(d>0?'+':'')+d:''}</em><b>${p.score}</b></li>`}).join('')}</ol>`};
+const click=(s,f)=>{const e=$(s);if(e)e.onclick=ev=>{audio();f(ev)}};
+const waitHost=t=>isHost()?`<button class="go" id="next">${t}</button>`:`<p>${esc(pl(S.host)?.name||'Verten')} starter når alle er klare.</p>`;
+
+function home(){key='';const h=location.hash.slice(1).toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);M.innerHTML=`<div class="hero">${COL.slice(0,7).map(nisse).join('')}</div><div class="panel"><h2>${h?'Bli med på julespillet!':'Hvem har julens beste stemme?'}</h2><p>Ta opp stemmen din på mobilen. De andre hører opptaket på sine mobiler og må gjette.</p><form id="f"><label>Hva heter du?<input id="navn" maxlength="14" autocomplete="given-name" required value="${esc(name)}"></label>${h?`<button class="go">Bli med</button><button type="button" id="ny">Lag et nytt spill i stedet</button>`:`<button class="go">Lag nytt spill</button><label>Har du fått en kode?<input id="kode" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="Fire bokstaver"></label><button type="button" id="inn">Bli med med kode</button>`}</form></div>`;
+ const nm=()=>{const v=$('#navn').value.trim();if(!v){$('#navn').focus();$('#navn').reportValidity();return false}name=v.slice(0,14);ls.s('sk-navn',name);audio();fx('inn');return true};
+ $('#f').onsubmit=e=>{e.preventDefault();if(!nm())return;const k=$('#kode')?.value.toUpperCase().replace(/[^A-Z]/g,'');h?enter(h):k?.length===4?enter(k):create()};
+ if($('#ny'))$('#ny').onclick=()=>nm()&&create();if($('#inn'))$('#inn').onclick=()=>{const k=$('#kode').value.toUpperCase().replace(/[^A-Z]/g,'');if(k.length!==4)return $('#kode').focus();if(nm())enter(k)}}
+function create(){const A='ABDEFGHKLMNPRSTVXZ';enter(Array.from({length:4},()=>A[rnd(A.length)]).join(''),true)}
+function enter(k,make){room=k;S=null;key='';clips={};try{history.replaceState(null,'','#'+k)}catch{location.hash=k}const old=ls.g('sk-rom');
+ if(make)S={v:0,ep:1,host:me,ph:'lobby',players:[{id:me,name,score:0}],len:4,words:[],r:-1,left:0};
+ else if(old?.room===k&&old.S?.host===me){S=old.S;ends=Date.now()+Math.max(10,S.left)*1000;S.players.forEach(p=>seen[p.id]=Date.now());const p=pl(me);if(p)p.name=name}
+ lastHost=Date.now();connect();wake();draw()}
+
+function draw(){if(!room)return;
+ if(!S||!meP()){if(key!=='vent'){key='vent';M.innerHTML=`<div class="panel"><h2>Leter etter spillet</h2><p>Kode ${esc(room)}. Den som laget spillet, må ha siden åpen.</p><button id="hjem">Tilbake</button></div>`;click('#hjem',()=>{room='';ws&&(ws.onclose=null,ws.close());net('');try{history.replaceState(null,'',location.pathname)}catch{}home()})}return}
+ const k=[S.ph,S.r,S.cur,S.host,S.ep].join();const fresh=k!==key;if(fresh){key=k;stop();if(S.ph==='rec'||S.ph==='play')loc={};VIEW[S.ph]();scrollTo(0,0)}UPD[S.ph]?.(fresh)}
+const VIEW={
+lobby(){M.innerHTML=`<div class="panel"><p>Send lenken til familien, eller si koden:</p><div class="code">${esc(room)}</div><button class="go" id="del">Del lenken</button><ul class="pls" id="pls"></ul>${isHost()?`<div class="row seg" id="len">${[[2,'Kort'],[4,'Passe'],[6,'Lang']].map(([n,t])=>`<button data-n="${n}">${t}, ${n} runder</button>`).join('')}</div>`:''}<form id="of"><label>Legg til egne ord, for eksempel noe bare familien skjønner<input id="ow" maxlength="40" autocomplete="off"></label><button>Legg til ordet</button></form><p id="on" role="status"></p>${waitHost('Start spillet')}<p>Sitter dere i samme rom? Spre dere litt når dere tar opp, så ingen hører ordet ditt.</p></div>`;
+ click('#del',async()=>{const d={title:'Stemmekampen',text:'Bli med på julespillet!',url:link()};try{if(navigator.share)return await navigator.share(d)}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(link());$('#del').textContent='Lenken er kopiert'}catch{$('#del').outerHTML=`<p style="user-select:all;overflow-wrap:anywhere">${esc(link())}</p>`}});
+ if($('#len'))$('#len').onclick=e=>{if(e.target.dataset.n){S.len=+e.target.dataset.n;push()}};
+ $('#of').onsubmit=e=>{e.preventDefault();const w=$('#ow').value.trim();if(!w)return;act({t:'ord',w});$('#ow').value='';$('#on').textContent=`«${w}» er lagt til`};
+ click('#next',()=>{if(act1().length<2){$('#on').textContent='Dere må være minst to for å starte.';return}start()})},
+rec(){const m=MODE[S.mode],t=S.tasks[me];fx('ny');M.innerHTML=`<div class="panel"><p>Runde ${S.r+1} av ${PLAN[S.len].length}</p><h2>${m.n}</h2><p>${m.how}</p><div class="time"><i></i></div>${t?`<p><b>${m.rec}</b></p><div class="word">${esc(t.w)}</div><div id="ra" class="row"></div><p id="rm" role="status"></p>`:'<p>Du kom inn midt i runden. Du får være med på å gjette!</p>'}<ul class="pls" id="pls"></ul>${isHost()?'<button id="fort">Gå videre uten å vente</button>':''}</div>`;if(t)recUI('klar');click('#fort',begin)},
+play(){const id=S.order[S.cur],m=MODE[S.mode],t=S.tasks[id],mine=id===me,o=S.mode==='hvem'?S.players.filter(p=>p.id!==me).map(p=>[p.id,p.name]):t.opts.map(w=>[w,w]);
+ M.innerHTML=`<div class="panel"><p>Opptak ${S.cur+1} av ${S.order.length}</p><h2>${mine?'Nå hører de andre på deg!':m.q}</h2>${S.mode==='hvem'?'':`<p>Stemmen tilhører <b>${esc(pl(id)?.name||'')}</b></p>`}<div class="eq" aria-hidden="true">${'<i></i>'.repeat(9)}</div><div class="time"><i></i></div>${mine?`<p>${S.mode==='hvem'?'Hold maska. Du får ett poeng for hver du lurer.':'Du får ett poeng for hver som gjetter riktig.'}</p>`:`<div class="opts">${o.map(([v,n])=>`<button data-o="${esc(v)}">${esc(n)}</button>`).join('')}</div><div class="row"><button id="igjen">Hør igjen</button><button id="juks">Juks!</button></div>`}<p id="st" role="status"></p></div>`;
+ const k=S.r+'-'+S.cur;if(!mine){$('.opts').onclick=e=>{const v=e.target.dataset.o;if(v==null||loc.vote!=null)return;loc.vote=v;act({t:'stem',k,o:v});UPD.play()};click('#igjen',()=>{loc.played=0;UPD.play()});click('#juks',e=>{e.target.disabled=true;e.target.textContent='Juks meldt';act({t:'juks',k})})}},
+rev(){const id=S.order[S.cur],t=S.tasks[id],g=S.gain[me]||0,who=S.mode==='hvem';fx(g>0?'ok':'no');const hits=S.vo.filter(v=>S.votes[v]===S.right).map(v=>pl(v)?.name).filter(Boolean);
+ M.innerHTML=`<div class="panel"><div class="who">${nisse(col(id))}</div><h2>${who?'Det var '+esc(pl(id)?.name||'')+'!':esc(t.w)}</h2><p>${hits.length?'Riktig: <b>'+esc(hits.join(', '))+'</b>':'Ingen gjettet riktig!'}</p>${S.cheated?`<p><b>${esc(pl(id)?.name||'')} ble tatt for juks og mister 2 poeng.</b></p>`:''}<div class="word">${g>0?'+':''}${g} poeng til deg</div><button id="igjen">Hør ${who||S.mode==='bak'?'uten effekt':'igjen'}</button>${isHost()?'<button class="go" id="next">Neste</button>':''}<div class="time"><i></i></div></div>`;
+ click('#igjen',()=>play(clips[S.r+id]));click('#next',nextClip)},
+score(){fx('ny');M.innerHTML=`<div class="panel"><h2>Stillingen</h2>${ranks()}${waitHost(S.r+1<PLAN[S.len].length?'Neste runde':'Kår vinneren')}</div>`;click('#next',round)},
+end(){fx('win');const mx=Math.max(...S.players.map(p=>p.score)),w=S.players.filter(p=>p.score===mx);M.innerHTML=`<div class="panel"><div class="who">${w.map(p=>nisse(col(p.id))).join('')}</div><h2>${esc(w.map(p=>p.name).join(' og '))} vant!</h2><p>Julens beste stemme bestemmer hvem som åpner første gave.</p>${ranks()}${waitHost('Spill igjen')}</div><div id="conf" aria-hidden="true">${Array.from({length:50},(_,i)=>`<i style="left:${rnd(100)}%;background:${['#c9202f','#ffc93f','#fff','#1c7a4c'][i%4]};animation-delay:-${(Math.random()*4).toFixed(1)}s"></i>`).join('')}</div>`;click('#next',()=>{S.ph='lobby';S.r=-1;push()})}};
+const UPD={
+lobby(){$('#pls').innerHTML=plist(p=>p.id===S.host?'vert':'');document.querySelectorAll('#len button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===S.len))},
+rec(){$('#pls').innerHTML=plist(p=>S.done[p.id]===1?'ferdig':S.done[p.id]?'hopper over':S.tasks[p.id]?'tar opp':'')},
+play(){if(S.ph!=="play"||!$("#st"))return;const id=S.order[S.cur],b=clips[S.r+id],t=S.tasks[id];if(b&&!loc.played&&id!==me){loc.played=1;$('.eq').classList.add('on');play(b,{rev:S.mode==='bak',rate:t.rate||1},()=>$('.eq')?.classList.remove('on'))}
+ const v=loc.vote??S.votes[me];document.querySelectorAll('[data-o]').forEach(x=>{x.disabled=v!=null&&x.dataset.o!==v;x.className=x.dataset.o===v?'mine':''});
+ $('#st').textContent=!b&&id!==me?'Henter opptaket …':`${S.vo.length} av ${Math.max(0,S.on.length-(S.on.includes(id)?1:0))} har svart`}};
+
+/* Opptaksknapp */
+function recUI(st,b){const a=$('#ra');if(!a)return;const say=t=>$('#rm').textContent=t||'',max=MODE[S.mode].s,r=S.r;
+ if(st==='klar'){a.innerHTML='<button class="rec" id="ro">Ta opp</button>';click('#ro',()=>record(max,r));say(`Du har ${max} sekunder. Trykk igjen for å stoppe.`);const s=document.createElement('button');s.textContent='Hopp over';s.onclick=()=>{act({t:'hopp',r});recUI('hoppet')};a.append(s)}
+ if(st==='hør'){a.innerHTML='<button id="h">Hør på det</button><button id="o">Ta opp på nytt</button><button class="go" id="s">Send</button>';say('');click('#h',()=>play(b));click('#o',()=>record(max,r));click('#s',()=>{if(S.ph!=='rec'||S.r!==r)return;stop();clips[r+me]=b;send({t:'clip',r,from0:me,b});if(isHost())got(me,r);recUI('sendt')})}
+ if(st==='sendt'){a.innerHTML='<h3>Sendt!</h3>';say('Venter på de andre …')}if(st==='hoppet'){a.innerHTML='<h3>Du hopper over</h3>';say('Venter på de andre …')}}
+async function record(max,r){stop();const a=$('#ra'),say=t=>{const e=$('#rm');if(e)e.textContent=t};if(!a)return;a.innerHTML='<button class="rec" disabled>Vent …</button>';sess('play-and-record');let st;
+ try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}catch(e){sess('playback');recUI('klar');say('Får ikke bruke mikrofonen. Gi tillatelse når nettleseren spør, og åpne lenken i Safari eller Chrome, ikke inne i Messenger eller Facebook.');return}
+ const end=()=>{st.getTracks().forEach(t=>t.stop());sess('playback')};if(!$('#ra')||S.r!==r||S.ph!=='rec')return end();
+ let mr;const parts=[];try{mr=new MediaRecorder(st)}catch{end();recUI('klar');say('Denne nettleseren kan ikke ta opp lyd. Prøv Safari eller Chrome.');return}
+ mr.ondataavailable=e=>e.data.size&&parts.push(e.data);
+ mr.onstop=async()=>{clearInterval(iv);end();if(!$('#ra')||S.r!==r||S.ph!=='rec')return;try{const ab=await new Blob(parts,{type:mr.mimeType}).arrayBuffer(),buf=await new Promise((ok,no)=>{const p=audio().decodeAudioData(ab,ok,no);p?.catch?.(no)});if(buf.duration<.3)throw 0;recUI('hør',pack(buf,max))}catch{recUI('klar');say('Opptaket ble for kort eller feilet. Prøv igjen.')}};
+ mr.start();const t0=Date.now();$('#ra').innerHTML=`<button class="rec on" id="rs">${max}</button>`;say('Tar opp! Trykk for å stoppe.');const fin=()=>mr.state!=='inactive'&&mr.stop();$('#rs').onclick=fin;
+ const iv=setInterval(()=>{const l=max-(Date.now()-t0)/1000,e=$('#rs');if(e)e.textContent=Math.max(0,Math.ceil(l));if(l<=0||!e||S.ph!=='rec')fin()},100)}
+
+$('#mute').onclick=e=>{muted=!muted;audio();if(muted)stop();e.target.textContent=muted?'Lyd av':'Lyd på'};
+home();
+}
+</script>
+</body>
+</html>
